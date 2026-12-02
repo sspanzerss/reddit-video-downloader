@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit 视频下载器",
+  "version": "1.0.5",
+  "description": "在 Reddit 页面上一键把视频（含声音）保存为 MP4。音视频轨在浏览器本地合成，不上传任何数据。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "downloads",
+    "offscreen",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://*.reddit.com/*",
+    "https://v.redd.it/*",
+    "https://packaged-media.redd.it/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Reddit 视频下载器",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.reddit.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reddit 视频下载器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <img class="brand-icon" src="../icons/icon48.png" alt="">
+      <div>
+        <h1>Reddit 视频下载器 <span id="version" class="version"></span></h1>
+        <p>视频 + 声音 · 本地合成</p>
+      </div>
+    </div>
+    <span class="local-badge">不上传</span>
+  </header>
+
+  <main class="content">
+    <div id="state" class="state" hidden></div>
+    <div id="list" class="list"></div>
+  </main>
+
+  <footer class="settings">
+    <label class="setting">
+      <span>画质</span>
+      <select id="quality">
+        <option value="best">最佳（原始分辨率）</option>
+        <option value="1080">最高 1080p</option>
+        <option value="720">最高 720p</option>
+        <option value="480">最高 480p</option>
+      </select>
+    </label>
+    <p class="privacy">音轨与视频轨在浏览器本地合成，文件不经过任何服务器。</p>
+  </footer>
+
+  <div id="status" class="status" hidden></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

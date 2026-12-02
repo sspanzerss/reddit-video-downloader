@@ -1,0 +1,432 @@
+/* Reddit 视频下载器 · 页面内 UI（全部限定在 #rvd-host 下，避免被 Reddit 样式影响） */
+
+#rvd-host {
+  all: initial;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  color: #1a1a1b;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+#rvd-host *,
+#rvd-host *::before,
+#rvd-host *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* ---------------------------------------------------------------- 悬浮按钮 */
+
+#rvd-host .rvd-fab {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ff4500;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, background 0.15s ease;
+  user-select: none;
+  outline: none;
+}
+
+#rvd-host .rvd-fab:hover {
+  background: #ff5a1f;
+  transform: translateY(-1px);
+}
+
+#rvd-host .rvd-fab:active {
+  transform: translateY(0) scale(0.96);
+}
+
+#rvd-host .rvd-fab svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
+}
+
+#rvd-host .rvd-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #17181c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid #fff;
+}
+
+/* ---------------------------------------------------------------- 面板 */
+
+#rvd-host .rvd-panel {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: 348px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  animation: rvd-pop 0.14s ease-out;
+}
+
+#rvd-host .rvd-panel[hidden] {
+  display: none;
+}
+
+@keyframes rvd-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#rvd-host .rvd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid #ececec;
+}
+
+#rvd-host .rvd-head strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#rvd-host .rvd-count {
+  margin-left: 6px;
+  color: #87898c;
+  font-size: 12px;
+}
+
+#rvd-host .rvd-ver {
+  margin-left: 6px;
+  color: #b0b2b5;
+  font-size: 11px;
+}
+
+#rvd-host .rvd-close {
+  all: unset;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: #87898c;
+  font-size: 18px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#rvd-host .rvd-close:hover {
+  background: #f2f3f5;
+  color: #1a1a1b;
+}
+
+#rvd-host .rvd-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #ececec;
+  background: #fafafa;
+}
+
+#rvd-host .rvd-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #576f76;
+  font-size: 12px;
+}
+
+#rvd-host .rvd-quality {
+  all: unset;
+  padding: 3px 22px 3px 8px;
+  border-radius: 7px;
+  border: 1px solid #d6d8db;
+  background: #fff
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23576f76' d='M6 8.2 2.2 4.4l.9-.9L6 6.4l2.9-2.9.9.9z'/%3E%3C/svg%3E")
+    no-repeat right 5px center / 12px 12px;
+  color: #1a1a1b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#rvd-host .rvd-all {
+  all: unset;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #fff3ec;
+  color: #d93a00;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#rvd-host .rvd-all:hover {
+  background: #ffe6d9;
+}
+
+/* ---------------------------------------------------------------- 列表 */
+
+#rvd-host .rvd-list {
+  all: unset;
+  list-style: none;
+  display: block;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#rvd-host .rvd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+}
+
+#rvd-host .rvd-item + .rvd-item {
+  border-top: 1px solid #f2f3f5;
+}
+
+#rvd-host .rvd-thumb {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f2f3f5, #e6e8ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#rvd-host .rvd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#rvd-host .rvd-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#rvd-host .rvd-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1a1a1b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#rvd-host .rvd-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #87898c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#rvd-host .rvd-bar {
+  margin-top: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #eceef0;
+  overflow: hidden;
+  display: none;
+}
+
+#rvd-host .rvd-item[data-state="busy"] .rvd-bar,
+#rvd-host .rvd-item[data-state="done"] .rvd-bar {
+  display: block;
+}
+
+#rvd-host .rvd-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff4500, #ff8717);
+  transition: width 0.2s ease;
+}
+
+#rvd-host .rvd-item[data-state="done"] .rvd-bar i {
+  background: #2e7d32;
+}
+
+#rvd-host .rvd-msg {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #87898c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#rvd-host .rvd-item[data-state="error"] .rvd-msg {
+  color: #c62828;
+}
+
+#rvd-host .rvd-item[data-state="done"] .rvd-msg {
+  color: #2e7d32;
+}
+
+#rvd-host .rvd-btn {
+  all: unset;
+  flex: 0 0 auto;
+  min-width: 62px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ff4500;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#rvd-host .rvd-btn:hover {
+  background: #e63d00;
+}
+
+#rvd-host .rvd-btn:disabled {
+  background: #ffb499;
+  cursor: default;
+}
+
+#rvd-host .rvd-item[data-state="done"] .rvd-btn {
+  background: #e8f5e9;
+  color: #2e7d32;
+  cursor: default;
+}
+
+#rvd-host .rvd-item[data-state="error"] .rvd-btn {
+  background: #fff3ec;
+  color: #c62828;
+}
+
+#rvd-host .rvd-foot {
+  padding: 8px 14px;
+  border-top: 1px solid #ececec;
+  background: #fafafa;
+  color: #87898c;
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------------- 提示条 */
+
+#rvd-host .rvd-toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(440px, 72vw);
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #17181c;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  animation: rvd-toast-in 0.16s ease-out;
+}
+
+@keyframes rvd-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#rvd-host .rvd-toast[hidden] {
+  display: none;
+}
+
+#rvd-host .rvd-toast-error {
+  background: #c62828;
+}
+
+/* ---------------------------------------------------------------- 深色模式 */
+
+@media (prefers-color-scheme: dark) {
+  #rvd-host {
+    color: #d7dadc;
+  }
+
+  #rvd-host .rvd-panel {
+    background: #1a1a1b;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  #rvd-host .rvd-head,
+  #rvd-host .rvd-toolbar,
+  #rvd-host .rvd-foot,
+  #rvd-host .rvd-item + .rvd-item {
+    border-color: #2a2a2c;
+  }
+
+  #rvd-host .rvd-toolbar,
+  #rvd-host .rvd-foot {
+    background: #212223;
+  }
+
+  #rvd-host .rvd-name {
+    color: #d7dadc;
+  }
+
+  #rvd-host .rvd-quality {
+    background-color: #1a1a1b;
+    border-color: #34353a;
+    color: #d7dadc;
+  }
+
+  #rvd-host .rvd-close:hover {
+    background: #2a2a2c;
+    color: #fff;
+  }
+
+  #rvd-host .rvd-bar {
+    background: #2a2a2c;
+  }
+
+  #rvd-host .rvd-badge {
+    border-color: #1a1a1b;
+  }
+}
